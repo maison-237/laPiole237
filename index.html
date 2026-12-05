@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LaPiole237 - Trouvez ou publiez un logement au Cameroun.">
+  <title>LaPiole237 — Immobilier au Cameroun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="LaPiole237 accueil"><span>LaPiole</span><b>237</b></a>
+    <nav aria-label="Navigation principale">
+      <a href="#annonces" data-i18n="navBuy">Acheter</a>
+      <a href="#annonces" data-i18n="navRent">Louer</a>
+      <a href="#annonces" data-i18n="navLand">Terrains</a>
+    </nav>
+    <div class="headerActions">
+      <button class="lang" id="langBtn" type="button" aria-label="Changer de langue">FR</button>
+      <button class="publishBtn" id="publishHeader" type="button" data-i18n="publish">Publier une annonce</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="heroGlow"></div>
+      <div class="heroContent">
+        <p class="eyebrow" data-i18n="eyebrow">IMMOBILIER AU CAMEROUN</p>
+        <h1 data-i18n="heroTitle">Trouvez votre prochain chez-vous.</h1>
+        <p class="subtitle" data-i18n="heroSubtitle">Maisons, appartements et terrains dans les grandes villes du Cameroun.</p>
+
+        <form class="search" id="searchForm">
+          <label><span data-i18n="action">Je veux</span>
+            <select id="intent"><option value="all" data-i18n="all">Tous</option><option value="louer" data-i18n="rent">Louer</option><option value="acheter" data-i18n="buy">Acheter</option></select>
+          </label>
+          <label><span data-i18n="property">Type de bien</span>
+            <select id="type"><option value="all" data-i18n="allTypes">Tous les biens</option><option value="Appartement">Appartement</option><option value="Maison">Maison</option><option value="Terrain">Terrain</option></select>
+          </label>
+          <label><span data-i18n="city">Ville</span>
+            <select id="city"><option value="all" data-i18n="allCities">Toutes les villes</option><option>Douala</option><option>Yaoundé</option><option>Bafoussam</option><option>Kribi</option></select>
+          </label>
+          <button type="submit" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg><span data-i18n="search">Rechercher</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="categories" aria-label="Types de biens">
+      <button data-filter-type="Appartement"><span class="catIcon">⌂</span><b data-i18n="apartments">Appartements</b></button>
+      <button data-filter-type="Maison"><span class="catIcon">⌂</span><b data-i18n="houses">Maisons</b></button>
+      <button data-filter-type="Terrain"><span class="catIcon">▧</span><b data-i18n="lands">Terrains</b></button>
+      <button data-filter-type="all"><span class="catIcon">•••</span><b data-i18n="more">Voir plus</b></button>
+    </section>
+
+    <section class="listings" id="annonces">
+      <div class="sectionHead"><div><p class="eyebrow" data-i18n="selection">NOTRE SÉLECTION</p><h2 data-i18n="featured">Annonces à la une</h2></div><button class="outline" id="resetBtn" type="button" data-i18n="viewAll">Voir tout</button></div>
+      <div class="cards" id="cards"></div>
+      <p class="empty" id="empty" hidden data-i18n="empty">Aucune annonce ne correspond à votre recherche.</p>
+    </section>
+
+    <section class="cta">
+      <div><p class="eyebrow" data-i18n="owner">VOUS ÊTES PROPRIÉTAIRE</p><h2 data-i18n="ctaTitle">Votre bien mérite d’être vu.</h2></div>
+      <button class="publishWhite" id="publishCta" type="button" data-i18n="publishFree">Publier gratuitement</button>
+    </section>
+  </main>
+
+  <footer><a class="brand footerBrand" href="#"><span>LaPiole</span><b>237</b></a><p>© 2026 LaPiole237</p></footer>
+
+  <dialog id="publishModal">
+    <form method="dialog" id="publishForm">
+      <div class="modalHead"><div><p class="eyebrow" data-i18n="newListing">NOUVELLE ANNONCE</p><h2 data-i18n="publishTitle">Publier un bien</h2></div><button class="close" id="closeModal" type="button" aria-label="Fermer">×</button></div>
+      <div class="formGrid">
+        <label><span data-i18n="listingTitle">Titre</span><input id="listingTitle" required placeholder="Appartement à louer"></label>
+        <label><span data-i18n="city">Ville</span><select id="listingCity" required><option>Douala</option><option>Yaoundé</option><option>Bafoussam</option><option>Kribi</option></select></label>
+        <label><span data-i18n="property">Type</span><select id="listingType" required><option>Appartement</option><option>Maison</option><option>Terrain</option></select></label>
+        <label><span data-i18n="action">Action</span><select id="listingIntent" required><option value="louer">À louer</option><option value="acheter">À vendre</option></select></label>
+        <label><span data-i18n="price">Prix (FCFA)</span><input id="listingPrice" type="number" min="1" required placeholder="250000"></label>
+        <label><span data-i18n="whatsapp">WhatsApp</span><input id="listingPhone" type="tel" required placeholder="237 6XX XXX XXX"></label>
+        <label class="full"><span data-i18n="photo">Lien photo</span><input id="listingImage" type="url" placeholder="https://..."></label>
+      </div>
+      <button class="submitListing" type="submit" data-i18n="submitListing">Publier l’annonce</button>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
